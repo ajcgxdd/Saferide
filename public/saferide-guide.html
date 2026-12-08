@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Inside SafeRide · System field guide</title>
+<style>
+:root{--paper:#f4ebe0;--ink:#242e2a;--mute:#635f53;--line:#cfc5b7;--red:#ac452b;--green:#2d6a59;--mono:"Consolas","Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;font-family:Inter,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,summary{font:inherit;cursor:pointer}button{color:inherit}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #a64a29;outline-offset:3px}button:disabled{cursor:default}h1,h2,p,figure,dl,dd{margin:0}svg{display:block}.icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}.micro,dt{font:700 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:258px minmax(0,1fr);min-height:100vh}.rail{border-right:1px solid var(--line);padding:34px 19px;display:flex;flex-direction:column;background:#eee4d7;position:sticky;top:0;height:100dvh;min-height:535px}.brand{display:flex;gap:12px;align-items:center;margin:0 12px 55px}.brand svg{width:43px;height:43px}.brand strong{display:block;font:700 27px/.98 var(--serif);letter-spacing:-1.7px}.brand small{display:block;margin-top:5px;font:11px var(--mono);color:var(--mute)}.rail h2{margin:0 12px 14px;color:var(--mute)}.chapters{display:grid;gap:6px}.chapter{border:1px solid transparent;border-radius:7px;background:none;padding:12px;display:grid;grid-template-columns:20px 1fr 15px;gap:11px;align-items:center;text-align:left;font-size:14px;line-height:1.35}.chapter:not(:disabled):hover{background:#e5dbce}.chapter[aria-current=true]{background:#fbf5ec;border-color:#c9beaf;box-shadow:0 2px 0 #ddd1c2}.chapter[aria-current=true]>.icon:first-child{color:var(--red)}.chapter:disabled{color:#716c61}.chapter .end{width:13px;height:13px;justify-self:end}.railfoot{margin:auto 12px 0;padding-top:24px;color:var(--mute);font-size:12px}.railfoot span{display:block;margin-bottom:8px}.railfoot i{display:inline-block;height:4px;width:24px;background:#cec5b8;margin-right:4px;border-radius:2px}.railfoot i:nth-of-type(-n+2){background:var(--green)}
+main{min-width:0;padding:28px clamp(22px,4vw,74px) 55px;width:100%;max-width:1590px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}.crumb{display:flex;align-items:center;gap:9px}.crumb .icon{width:15px;height:15px}.top a{color:var(--ink);text-underline-offset:3px}.intro{margin:28px 0 21px}.intro .micro{color:var(--red);display:flex;align-items:center;gap:9px}.intro .micro:before{content:"";width:24px;height:2px;background:var(--red)}h1{font:normal clamp(42px,4.7vw,75px)/1.06 var(--serif);letter-spacing:-.059em;margin:7px 0 8px}.intro p{font-size:15px;color:var(--mute);line-height:1.55}
+.plate{border:1px solid #a99e8e;border-radius:12px;overflow:hidden;background:#fbf5ea;box-shadow:0 3px 0 #e6dbcb}.fighead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #ded4c6}.fighead strong{display:flex;align-items:center;gap:8px;font:600 13px var(--mono)}.fighead .icon{width:16px;color:var(--green)}.key{display:flex;gap:13px;font:11px var(--mono);color:var(--mute)}.key span{display:flex;align-items:center;gap:6px}.key i{background:var(--red);width:8px;height:8px;transform:rotate(45deg)}.key span+span i{border-radius:50%;background:var(--green);transform:none}
+.canvas{background-color:#f8f0e4;background-image:radial-gradient(#d5cab8 .85px,transparent .95px);background-size:15px 15px;position:relative}.canvas:before,.canvas:after{content:"+";color:#ab9f8d;position:absolute;font:18px var(--mono);pointer-events:none}.canvas:before{top:7px;left:12px}.canvas:after{bottom:7px;right:12px}#diagram{width:100%;height:clamp(275px,33vh,390px)}.node-name{font:bold 16px var(--serif);fill:#283730}.node-src{font:11px var(--mono);fill:#534e43}.track{stroke:#a99f90;stroke-width:1.7;fill:none;stroke-dasharray:4 5}.trace{fill:none;stroke-width:2.6;stroke-linecap:round}.hardware{stroke:#283e35;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}.stagebar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 18px;background:#f9f2e8}.step-readout{display:flex;align-items:center;gap:10px}.step-readout strong{font:12px var(--mono)}.segments{display:flex;gap:3px}.segments i{width:13px;height:4px;border-radius:3px;background:#d6ccbc}.segments i.done{background:var(--green)}.controls{display:flex;align-items:center;gap:6px}.controls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid #c6bcae;border-radius:6px;padding:7px 11px;font-weight:600;font-size:12px;min-height:35px}.controls .icon{width:13px;height:13px}.controls button:disabled{opacity:.45}.controls button:not(:disabled):hover{filter:brightness(.94);background-color:#e8dfd2}.controls #play{background:#294e40;color:#fff9ec;border-color:#294e40;min-width:78px}.controls #play:hover{background-color:#34604f}
+.lesson{padding-top:23px}.lesson h2{font:normal 31px/1.15 var(--serif);letter-spacing:-.035em;margin:0 0 5px}.caption{font-size:15px;color:#4b5047;line-height:1.5;max-width:82ch}.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.io>div{padding:12px 15px;background:#f8f1e6;border:1px solid var(--line);border-radius:7px}.io dt{color:var(--red);display:flex;gap:6px;align-items:center}.io div+div dt{color:var(--green)}.io .icon{width:15px;height:15px}.io dd{margin-top:5px;font:13px/1.5 var(--mono);overflow-wrap:anywhere}.reason{display:grid;grid-template-columns:1fr 1fr;gap:20px}.reason dt{color:var(--mute)}.reason dd{font-size:13px;line-height:1.55;margin-top:4px}.source,.audit{border-top:1px solid var(--line);margin-top:16px;font-size:13px}.source summary,.audit summary{padding:13px 0;font-weight:600}.source li,.audit li{margin:7px 0;overflow-wrap:anywhere}.source code{font:12px var(--mono)}.scenarios{margin:0 0 15px;border:none;padding:0}.scenarios legend{margin-bottom:7px;color:var(--mute)}.choices{display:flex;flex-wrap:wrap;gap:5px}.choices button{background:#faf3e8;border:1px solid var(--line);border-radius:18px;padding:6px 11px;font:12px/1.3 inherit;font-size:12px}.choices button[aria-pressed=true]{background:#873c2c;color:white;border-color:#873c2c}.audit li{line-height:1.55}.audit ul{padding-left:20px}.mobile-toggle{display:none}[hidden]{display:none!important}
+@media(min-width:1550px){.rail{padding-left:26px}.layout{grid-template-columns:280px minmax(0,1fr)}}
+@media(max-width:1000px){.layout{grid-template-columns:211px minmax(0,1fr)}.rail{padding-inline:10px}.brand{margin-bottom:35px}main{padding:20px}.stagebar{padding:10px}.segments i{width:8px}}
+@media(max-width:740px){.layout{display:block}.rail{height:auto;min-height:0;position:static;border:0;border-bottom:1px solid var(--line);padding:10px 16px;display:grid;grid-template-columns:1fr auto;align-items:center}.brand{margin:0;gap:8px}.brand svg{width:33px;height:33px}.brand strong{font-size:21px}.brand small{font-size:9px}.rail h2,.railfoot{display:none}.mobile-toggle{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);border-radius:5px;padding:9px;font-size:12px}.chapters{grid-column:1/-1;padding-top:8px}.rail:not(.expanded) .chapters{display:none}main{padding:16px}.intro{margin:19px 0 17px}h1{font-size:44px}.fighead{padding:11px}.key{font-size:10px;gap:7px}#diagram{height:auto;aspect-ratio:1.24}.stagebar{flex-wrap:wrap}.step-readout{gap:5px}.segments{display:none}.controls button{min-height:40px;padding:6px 9px}.io{gap:7px}.io>div{padding:10px}.reason{gap:12px}.top{padding-bottom:10px}.lesson{padding-top:18px}.node-name{font-size:17px}.node-src{font-size:12px}}
+@media(max-width:380px){main{padding:12px}.fighead{gap:5px}.key{gap:5px}.io,.reason{grid-template-columns:1fr}.controls button{padding:5px 7px}.controls #play{min-width:66px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs id="icons"></defs>
+</svg>
+<div class="layout">
+<aside class="rail">
+  <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#2a503f"/><path d="M9 30h6c9 0 3-16 14-16h6M9 23h5c5 0 3-15 15-15h6M10 37h7c12 0 8-16 14-16h4" fill="none" stroke="#fff1cc" stroke-width="2.4"/><circle cx="30" cy="31" r="3.3" fill="#ea9167"/></svg><div><strong>SafeRide</strong><small>System field guide</small></div></div>
+  <button class="mobile-toggle" aria-expanded="false" aria-controls="chapters">Chapters <span aria-hidden="true">▾</span></button>
+  <h2 class="micro">Chapters</h2><nav id="chapters" class="chapters" aria-label="Guide chapters"></nav>
+  <div class="railfoot"><span>2 of 6 chapters available</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</aside>
+<main>
+  <div class="top"><span class="crumb"><svg class="icon"><use href="#book"/></svg>Field guide <span aria-hidden="true">/</span> <b id="crumb"></b></span><a href="#claims">Code audit ↓</a><a href="" download="saferide-guide.html">Download guide ↓</a></div>
+  <header class="intro"><div class="micro" id="chapter-no"></div><h1 id="title"></h1><p id="subtitle"></p></header>
+  <fieldset class="scenarios" hidden><legend class="micro">Try a failure case</legend><div class="choices" id="choices"></div></fieldset>
+  <figure class="plate" aria-labelledby="map-title">
+    <div class="fighead"><strong><svg class="icon"><use href="#map"/></svg><span id="map-title"></span></strong><div class="key"><span><i></i>Request</span><span><i></i>Response</span></div></div>
+    <div class="canvas"><svg id="diagram" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">SafeRide system diagram</title><desc id="svg-desc"></desc><defs id="art"></defs><g id="tracks"></g><g id="traffic"></g><g id="nodes"></g><g id="packet"></g></svg></div>
+    <figcaption class="stagebar"><div class="step-readout"><strong id="counter"></strong><span class="segments" aria-hidden="true"></span></div><div class="controls"><button id="back"><svg class="icon"><use href="#left"/></svg>Back</button><button id="play"></button><button id="next">Next<svg class="icon"><use href="#right"/></svg></button></div></figcaption>
+  </figure>
+  <section class="lesson" aria-live="polite" aria-atomic="true"><h2 id="idea"></h2><p class="caption" id="caption"></p>
+    <dl class="io"><div><dt><svg class="icon"><use href="#in"/></svg>Data in</dt><dd id="input"></dd></div><div><dt><svg class="icon"><use href="#out"/></svg>Data out</dt><dd id="output"></dd></div></dl>
+    <dl class="reason"><div><dt>Why this step exists</dt><dd id="why"></dd></div><div><dt>Without this step</dt><dd id="without"></dd></div></dl>
+  </section>
+  <details class="source"><summary>Source files &amp; symbols</summary><ul id="sources"></ul></details>
+  <details id="claims" class="audit"><summary>Code audit · Five claims checked</summary><ul>
+    <li><b>One-tap SOS.</b> HoldButton in SosControl.tsx waits for HOLD_MS (1,400 ms). An early release clears progress.</li>
+    <li><b>Ownership-scoped querysets.</b> The SOS list is shared. PATCH matches an ID and an allowed prior state. Some other operations, including contact deletion, filter by the seeded commuter. The demo password identifies a shared audience.</li>
+    <li><b>SOS rate limiting.</b> POST serializes creation per commuter and cancels older active alerts. The route defines no time window, quota or HTTP 429 response.</li>
+    <li><b>A 20-test suite.</b> tests/validation.test.mjs defines five tests. tests/workflows.test.mjs defines six subtests inside one parent. That is eleven individual cases, or twelve registrations including the parent.</li>
+    <li><b>One-hour model cache.</b> src/lib/analytics.ts sets MODEL_TTL_MS to 15 minutes and ZONE_TTL_MS to 60 seconds. invalidateAnalyticsCache can clear both earlier.</li>
+  </ul></details>
+  <noscript>This interactive guide requires JavaScript. The five code findings are available above.</noscript>
+</main></div>
+<script>
+"use strict";
+const offlineCopy = new Blob(["<!doctype html>\n", document.documentElement.outerHTML], {type:"text/html;charset=utf-8"});
+document.querySelector("a[download]").href = URL.createObjectURL(offlineCopy);
+const el = id => document.getElementById(id);
+const icons = {
+  book:'<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>',
+  map:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  sos:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',
+  shield:'<path d="m12 3 8 3v6q0 5-8 9-8-4-8-9V6zM9 12l2 2 4-5"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 6v6l4 2"/>',
+  ml:'<circle cx="5" cy="16" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="15" r="2"/><path d="m6 14 5-6m2 0 5 5M7 16h10"/>',
+  screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-5 0h10"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  right:'<path d="m9 5 7 7-7 7"/>',left:'<path d="m15 5-7 7 7 7"/>',
+  playGlyph:'<path d="m7 3 13 9-13 9z" fill="currentColor" stroke="none"/>',pause:'<path d="M7 4v16m10-16v16" stroke-width="4"/>',
+  in:'<path d="M3 12h13m-5-5 5 5-5 5m7-14h3v18h-3"/>',out:'<path d="M6 3H3v18h3m1-9h14m-5-5 5 5-5 5"/>'
+};
+el("icons").innerHTML=Object.entries(icons).map(([name,body])=>'<symbol id="'+name+'" viewBox="0 0 24 24">'+body+'</symbol>').join("");
+function icon(name,extra=""){return '<svg aria-hidden="true" class="icon '+extra+'"><use href="#'+name+'"/></svg>'}
+const chapters=["Overview","SOS flow","Authentication and ownership","Rate limiting","ML hazard zones and prediction","Guardian workflow"];
+const chapterIcons=["map","sos","shield","clock","ml","screen"];
+const S={
+  hold:"src/components/dashboard/SosControl.tsx · HoldButton, HOLD_MS, SosControl",
+  commuter:"src/components/dashboard/DashboardShell.tsx · DashboardShell, handleTriggerSos",
+  client:"src/lib/client-api.ts · triggerSos, fetchSos, patchSos",
+  gate:"src/proxy.ts · proxy, config.matcher",
+  sos:"src/app/api/sos/route.ts · POST",list:"src/app/api/sos/route.ts · GET",
+  identity:"src/lib/identity.ts · getDemoCommuter, badRequest, serverError",
+  validate:"src/lib/validation.ts · readObject, coordinate, InputError",
+  db:"src/db/schema.ts · commuters, sosRequests",area:"src/lib/constants.ts · nearestArea",
+  ml:"src/lib/analytics.ts · getHazardZones, getIncidentProbability, getModel",
+  alg:"src/lib/ml.ts · kmeans, trainLogisticRegression, predictProbability",
+  guardian:"src/components/guardian/GuardianShell.tsx · GuardianShell, refreshAlerts",
+  queue:"src/components/guardian/AlertsQueue.tsx · AlertsQueue",
+  patch:"src/app/api/sos/[id]/route.ts · PATCH",
+  cancel:"src/components/dashboard/DashboardShell.tsx · handleStandDown"
+};
+// Hops name the sender, receiver and message kind. Local work has no network hop.
+const req=(a,b)=>[a,b,"req"], res=(a,b)=>[a,b,"res"];
+const post=req("phone","api"), write=req("api","db"), rows=res("db","api"), reply=res("api","phone");
+function scene(title,caption,input,output,why,without,sources,nodes,hops,extra={}) {
+  return {title,caption,input,output,why,without,sources,nodes,hops,...extra};
+}
+const overview=[
+  scene("Two consoles share one alert.",
+    "Follow a commuter’s SOS through the API to PostgreSQL. The guardian’s browser picks it up on its next inbox poll.",
+    "Commuter → POST /api/sos { lat, lng }","Commuter ← pending alert · Guardian ← alert list",
+    "Both screens can read the status of the same stored alert.","An alert held only in the commuter’s browser would never reach the shared inbox.",
+    [S.commuter,S.sos,S.db,S.list,S.guardian,S.ml],["phone","api","db","guardian","ml"],[post,write,rows,reply,req("guardian","api"),write,rows,res("api","guardian")]),
+  scene("Risk estimates follow a separate path.",
+    "The dashboard requests hazard zones and a prediction separately from SOS. Both analytics functions run inside the Next.js server.",
+    "Incident reports · prediction query { lat, lng, hour }","HazardZone[] · ProbabilityDTO",
+    "Clustering locates groups of reports. The model estimates incident probability for a place and hour.","The dashboards lose their computed zones and risk estimate. SOS creation still works.",
+    [S.ml,S.alg,"src/lib/client-api.ts · fetchZones, fetchProbability","src/components/dashboard/DashboardShell.tsx · refreshIncidentsZones, refreshProbability"],
+    ["phone","api","db","ml"],[post,req("api","ml"),req("ml","db"),res("db","ml"),res("ml","api"),reply],{note:"Analytics on a cache miss"}),
+  scene("The inbox reads on a timer.",
+    "GuardianShell requests the latest alerts every four seconds. AlertsQueue groups pending and accepted alerts in the live inbox.",
+    "Guardian → GET /api/sos","Up to 30 alerts, newest first, with commuter and guardian names",
+    "Polling makes changes visible to a second browser after a write.","An open guardian tab could keep showing an old queue until another refresh.",
+    [S.guardian,S.client,S.list,S.queue],["guardian","api","db"],[req("guardian","api"),write,rows,res("api","guardian")])
+];
+const sos=[
+  scene("Hold to raise the alert.",
+    "Hold the SOS button, Space or Enter for 1.4 seconds. Releasing early resets the timer before a request leaves the browser.",
+    "Primary pointer down, Space or Enter","At 1,400 ms → onTrigger()",
+    "The hold gives the commuter a chance to release an accidental press.","A quick press could start the emergency workflow.",
+    [S.hold,S.commuter],["phone"],[],{note:"Local input · 1.4 s hold"}),
+  scene("Send the displayed location.",
+    "handleTriggerSos reads posRef.current. An in-bounds GPS fix or a simulated position can supply the coordinates.",
+    "posRef.current.lat, posRef.current.lng","POST /api/sos · JSON { lat, lng }",
+    "The server receives the location displayed in the commuter console.","The alert would have no usable position to validate or label.",
+    [S.commuter,S.client],["phone","api"],[post]),
+  scene("Pass the demo access check.",
+    "With a demo password configured, proxy checks HTTP Basic credentials and rejects a supplied foreign Origin on writes.",
+    "POST · Authorization header · Origin if present","NextResponse.next() → POST handler",
+    "A shared password controls access to the two consoles and their APIs.","The seeded demo would be accessible without its shared credential.",
+    [S.gate,S.sos],["phone","api"],[post],{apiLabel:"Access gate",apiCode:"proxy.ts · proxy"}),
+  scene("Find the seeded commuter.",
+    "POST looks up the commuter by the configured demo email before reading the JSON body. A missing seed returns HTTP 409.",
+    "DEMO.commuterEmail","Commuter row with id and name",
+    "The alert needs a commuter ID for its database record.","A missing commuter stops creation with “Demo commuter not seeded yet”.",
+    [S.sos,S.identity,"src/lib/constants.ts · DEMO"],["api","db"],[write,rows],{dbCode:"schema.ts · commuters"}),
+  scene("Check the coordinates.",
+    "readObject requires a JSON object. coordinate accepts finite numbers and numeric strings within the latitude and longitude ranges.",
+    "body.lat in [−90, 90] · body.lng in [−180, 180]","Validated lat and lng as numbers",
+    "The API validates location before it changes any alert rows.","An impossible coordinate could enter the inbox with a misleading area label.",
+    [S.sos,S.validate,S.identity],["phone","api"],[post],{apiCode:"validation.ts · coordinate"}),
+  scene("Replace the active alert atomically.",
+    "One transaction locks the commuter row, cancels that commuter’s pending or accepted alerts, then inserts a new pending alert.",
+    "commuter.id · validated lat and lng","sos_requests row · status = pending · area = nearestArea(lat, lng)",
+    "The row lock orders concurrent requests. The transaction keeps cancellation and insertion together.","Concurrent writes could leave duplicate active alerts, or a partial write could cancel the old alert without replacing it.",
+    [S.sos,S.db,S.area],["api","db"],[write,rows]),
+  scene("Show the recorded SOS.",
+    "POST returns the inserted alert. handleTriggerSos stores it as active and the hold button gives way to the live alert.",
+    "Inserted row and seeded commuter name","HTTP 200 · SosAlertDTO with id, status, lat, lng, area, names and timestamps",
+    "The confirmation tells the commuter the database write succeeded.","Without the response, the commuter would need a later successful poll to see the recorded alert.",
+    [S.sos,S.client,S.commuter,S.hold],["api","phone"],[reply]),
+  scene("Read the alert in the guardian inbox.",
+    "A separate GET reads the shared alert list on the guardian’s next poll. This demo records the alert in the inbox and sends no calls or texts.",
+    "GET /api/sos · every 4 seconds","SosAlertDTO[] → AlertsQueue",
+    "The database record becomes visible to the guardian.","A successful POST alone cannot update another browser’s screen.",
+    [S.guardian,S.list,S.queue],["guardian","api","db"],[req("guardian","api"),write,rows,res("api","guardian")]),
+  scene("Stand down when safe.",
+    "The commuter can cancel a pending or accepted alert. PATCH checks its current state, then the dashboard clears the active card.",
+    "Alert id · requested status = cancelled","HTTP 200 · { id, status: cancelled }",
+    "The existing record stays in history while the alert leaves the live queue.","The alert would stay active until another supported transition closes it.",
+    [S.cancel,S.client,S.patch,S.queue],["phone","api","db"],[post,write,rows,reply])
+];
+const cases=[
+  scene("The access gate stops the request.",
+    "Assume SAFERIDE_DEMO_PASSWORD is configured. Missing or incorrect Basic credentials stop the request at proxy, before the SOS handler.",
+    "POST without valid demo credentials","HTTP 401 · WWW-Authenticate: Basic",
+    "The password gate protects the shared demo.","Development skips the gate when no password is set. Production with no password returns 503. The deployed setting is unverified.",
+    [S.gate],["phone","api"],[post,reply],{label:"Not logged in",stop:"api",apiLabel:"Access gate",apiCode:"proxy.ts · proxy",note:"401 · Stops at proxy"}),
+  scene("A repeat request still succeeds.",
+    "Assume the first alert is active and a second valid POST arrives immediately. The handler waits for the commuter lock and replaces the active alert.",
+    "Second valid POST from the same demo commuter","HTTP 200 · new pending alert; earlier active alert cancelled",
+    "The transaction enforces one active alert for that commuter.","A time-based rate limit is absent. Repeated valid requests can keep creating records.",
+    [S.sos,S.db],["phone","api","db"],[post,write,rows,reply],{label:"Rate limit exceeded",note:"No quota check · continues"}),
+  scene("Validation rejects the location.",
+    "With a seeded commuter, latitude 91 fails coordinate(). serverError converts InputError to HTTP 400 before the alert transaction starts.",
+    "Illustrative body { lat: 91, lng: 77.2 }","HTTP 400 · { error: \"Invalid lat coordinate\" }",
+    "Range checking prevents a bogus position from entering the inbox.","An invalid request could replace an existing valid alert.",
+    [S.sos,S.identity,S.validate],["phone","api","db"],[post,write,rows,reply],{label:"Invalid location",stop:"api",stopAt:3,apiCode:"validation.ts · coordinate",dbCode:"commuters · lookup only",note:"400 · Stops before alert write"}),
+  scene("Ownership does not stop the update.",
+    "In this simulated stand-down, the referenced alert belongs to a different commuter and is pending. PATCH checks the record ID and current state, with no caller ownership check.",
+    "An existing pending alert · requested status = cancelled","HTTP 200 · alert becomes cancelled",
+    "The state predicate prevents an invalid transition.","Without an owner predicate, another commuter’s eligible alert can change. A missing row returns 404 and a conflicting state returns 409.",
+    [S.patch,S.cancel,S.list],["phone","api","db"],[post,write,rows,reply],{label:"Someone else’s alert",note:"No ownership check · continues",apiCode:"[id]/route.ts · PATCH"})
+];
+// Original isometric drawings. Each component uses a local origin at its base.
+const slab='<path d="m-72 -1 66 -32 79 30 -66 35z" fill="#d4c9b7" stroke="none" opacity=".55"/><path d="m-73 -7 65 -31 80 30 -65 33z" fill="#f5eddf"/><path d="m-73 -7 80 32v5l-80-32z" fill="#ded4c3"/><path d="m7 25 65-33v5L7 30z" fill="#c6baa6"/>';
+function rack(y){return '<g transform="translate(0 '+y+')"><path d="m-48 -14 41-20 56 22-41 21z" fill="#d8e5c7"/><path d="m-48 -14 56 23v16l-56-23z" fill="#83ab91"/><path d="m8 9 41-21V4L8 25z" fill="#557e67"/><path d="m-38 -5 19 8" stroke="#28483c" stroke-width="3"/><path d="m21 10 16-8" stroke="#b2d2ac"/><circle cx="-8" cy="7" r="2.2" fill="#fae4a0" stroke="none"/><circle cx="-1" cy="10" r="2.2" fill="#f3a27f" stroke="none"/></g>'}
+const drawings={
+  phone:slab+'<path d="m-25 -94 8-4 49 20q3 2 3 6v80l-8 5z" fill="#526e5c"/><g transform="matrix(1 .39 0 1 -29 -94)"><rect width="57" height="88" rx="7" fill="#2c483c"/><rect x="4" y="4" width="49" height="77" rx="4" fill="#f9efdb"/><path d="M18 4h21v4H18z" fill="#2c483c"/><path d="M6 18h20m-20 7h12" stroke="#a29e86"/><g fill="none" stroke="#b9c7ae"><path d="m5 38 44 20M7 51l41-20M12 64l28-40m-11 4 19 34"/></g><circle cx="29" cy="44" r="12" fill="#e7845d"/><path d="m26 48 4-9h2l-3 6h4l-6 6 1-3z" fill="#ffead1" stroke="none"/><rect x="10" y="67" width="36" height="6" rx="3" fill="#97b79d" stroke="none"/><path d="M25 84h8" stroke="#e5e9cf"/></g>',
+  api:slab+rack(-9)+rack(-29)+rack(-49)+'<path d="m-18 -66 16-8 24 9-16 8z" fill="#74a28d"/><path d="m-10 -66 9-4 12 5-8 4z" fill="#c7ddc0" stroke="none"/>',
+  db:slab+'<path d="M-39-72v67a39 16 0 0 0 78 0v-67" fill="#cc945f"/><path d="M-28-67v61m10-58v62" stroke="#ebc090" stroke-width="5"/><g fill="none"><path d="M-39-51a39 16 0 0 0 78 0M-39-29a39 16 0 0 0 78 0"/></g><ellipse cy="-72" rx="39" ry="16" fill="#f1c999"/><ellipse cy="-72" rx="25" ry="8" fill="none" stroke="#b78355"/><path d="M21-39l8-3m-8 25 8-3" stroke="#f6dbaf" stroke-width="3"/>',
+  ml:slab+'<path d="m-49 -14 41-21 60 21-42 22z" fill="#b7afca"/><path d="m-49 -14 59 22v8l-59-22z" fill="#9688a7"/><path d="m10 8 42-22v8l-42 22z" fill="#766b89"/><path d="m-33 -39 22-12 27 10-22 13z" fill="#e9dfec"/><path d="m-33 -39 27 11v21l-27-10z" fill="#c6b6d1"/><path d="m-6 -28 22-13v22L-6-7z" fill="#9c91ad"/><path d="M4-53l17-9 23 9-17 10z" fill="#eee6f1"/><path d="m4 -53 23 10v21L4-31z" fill="#c8b9d2"/><path d="m27 -43 17-10v21l-17 10z" fill="#9c91ad"/><path d="m-12 -35 13-7 11 4 13-7" fill="none" stroke="#624c71" stroke-width="2.5"/><g fill="#d79c78"><circle cx="-12" cy="-35" r="3"/><circle cx="25" cy="-45" r="3"/></g>',
+  guardian:slab+'<path d="m-48 -72 5-3 87 26v54l-5 3z" fill="#546e62"/><g transform="matrix(1 .30 0 1 -49 -74)"><rect width="88" height="58" rx="3" fill="#365648"/><rect x="4" y="4" width="80" height="49" rx="1.5" fill="#f4e8d3"/><path d="M5 13h77" stroke="#799683"/><circle cx="9" cy="9" r="1.5" fill="#c56e50" stroke="none"/><circle cx="14" cy="9" r="1.5" fill="#d7ac69" stroke="none"/><path d="M9 19h30v28H9z" fill="#d2debf" stroke="none"/><path d="m10 39 20-17m-19 5 25 15" stroke="#9db99d"/><circle cx="24" cy="32" r="3" fill="#c66747"/><g stroke="#bb7250" stroke-width="3"><path d="M46 22h7m-7 9h7m-7 9h7"/></g><path d="M58 22h17m-17 9h14m-14 9h18" stroke="#8e9f8a"/></g><path d="m-49 -16 88 26-20 13-87-27z" fill="#bad0b7"/><path d="m-68 -4 87 27v4l-87-27z" fill="#769581"/><path d="m19 23 20-13v4L19 27z" fill="#688575"/><path d="m-42 -10 57 17m-63-13 57 17" stroke="#869e8a"/>'
+};
+el("art").innerHTML=Object.entries(drawings).map(([name,drawing])=>'<g id="art-'+name+'" class="hardware">'+drawing+'</g>').join("");
+const labels={
+  phone:["Commuter browser","DashboardShell.tsx"],
+  api:["Next.js API","route.ts · POST"],
+  db:["PostgreSQL","schema.ts · sosRequests"],
+  ml:["ML pipeline","analytics.ts · getModel"],
+  guardian:["Guardian dashboard","GuardianShell.tsx"]
+};
+const mobile=matchMedia("(max-width:740px)");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)");
+let chapter=0, step=0, chosen=null, playing=false, elapsed=0, lastFrame=0, frameId=0;
+let geometry=[], nodePoints={}, badgePosition, smallScale, span=0;
+const current=()=>chosen===null?[overview,sos][chapter][step]:cases[chosen];
+const steps=()=>chapter===0?overview:sos;
+const point=(x,y)=>({x,y});
+function coordinates(names){
+  const compact=mobile.matches;
+  const width=compact?410:890;
+  const height=compact?324:312;
+  el("diagram").setAttribute("viewBox","0 0 "+width+" "+height);
+  const result={};
+  if(names.length>=4){
+    Object.assign(result,compact?
+      {phone:point(65,230),api:point(207,168),db:point(309,82),ml:point(99,77),guardian:point(343,235)}:
+      {phone:point(113,208),api:point(445,200),db:point(625,100),ml:point(267,98),guardian:point(773,215)});
+    smallScale=compact?.78:1.02;
+  }else{
+    const layouts=compact?{1:[[205,172]],2:[[101,190],[305,125]],3:[[76,199],[206,111],[337,199]]}:
+      {1:[[445,183]],2:[[264,200],[632,143]],3:[[151,204],[445,139],[740,204]]};
+    names.forEach((n,i)=>{result[n]=point(...layouts[names.length][i])});
+    smallScale=compact?(names.length===3?.83:1.06):1.17;
+  }
+  badgePosition={x:width/2,y:height-13};
+  return result;
+}
+function connection(from,to){
+  const a=nodePoints[from],b=nodePoints[to],mid=(a.x+b.x)/2;
+  return 'M '+a.x+' '+(a.y-3)+' L '+((a.x+mid)/2)+' '+(a.y+(b.y-a.y)*.18)+' L '+((b.x+mid)/2)+' '+(a.y+(b.y-a.y)*.82)+' L '+b.x+' '+(b.y-3);
+}
+function codeFor(n,s){
+  if(n==="api"){
+    if(s.apiCode)return s.apiCode;
+    if(s===overview[0])return "route.ts · POST / GET";
+    if(s===overview[1])return "route.ts · GET";
+    if(s===overview[2]||s===sos[7])return "route.ts · GET";
+    if(s===sos[8])return "[id]/route.ts · PATCH";
+  }
+  if(n==="db")return s.dbCode||(s===overview[1]?"schema.ts · incidentReports":labels.db[1]);
+  if(n==="phone"&&s===sos[0])return "SosControl.tsx · HoldButton";
+  return labels[n][1];
+}
+function draw(){
+  const s=current(), wideMap=s.nodes.length>=4;
+  nodePoints=coordinates(s.nodes);
+  const links=wideMap?[["phone","api"],["api","db"],["api","ml"],["api","guardian"],...(s===overview[1]?[["ml","db"]]:[])]:s.hops;
+  const seen=new Set();
+  el("tracks").innerHTML=links.filter(([a,b])=>{
+    const pair=[a,b].sort().join("-");
+    if(!s.nodes.includes(a)||!s.nodes.includes(b)||seen.has(pair))return false;
+    seen.add(pair);return true;
+  }).map(([a,b])=>'<path class="track" d="'+connection(a,b)+'"/>').join("");
+  el("nodes").innerHTML=s.nodes.map(n=>{
+    const p=nodePoints[n],name=n==="api"&&s.apiLabel?s.apiLabel:labels[n][0];
+    const labelY=36*smallScale+5;
+    const title=mobile.matches?({phone:"Commuter",guardian:"Guardian"}[n]??name):name;
+    const parts=mobile.matches?codeFor(n,s).split(" · "):[codeFor(n,s)];
+    const sourceLines=parts.map((part,i)=>'<tspan x="0" dy="'+(i?13:0)+'">'+part+'</tspan>').join("");
+    return '<g transform="translate('+p.x+' '+p.y+')"><use href="#art-'+n+'" transform="scale('+smallScale+')"/><g text-anchor="middle" paint-order="stroke" stroke="#f8f0e4" stroke-width="4" stroke-linejoin="round"><text class="node-name" y="'+labelY+'">'+title+'</text><text class="node-src" y="'+(labelY+15)+'">'+sourceLines+'</text></g></g>';
+  }).join("");
+  el("traffic").innerHTML=s.hops.map(([a,b,kind])=>'<path class="trace" d="'+connection(a,b)+'" stroke="'+(kind==="req"?"#b45535":"#35775f")+'" visibility="hidden"/>').join("");
+  geometry=Array.from(el("traffic").children).map(p=>({path:p,len:p.getTotalLength()}));
+  const txt=s.note||(s===overview[0]?"POST → commit → poll":s===overview[2]||s===sos[7]?"GET /api/sos":s===sos[8]?"PATCH /api/sos/[id]":"POST /api/sos");
+  const badge='<g transform="translate('+badgePosition.x+' '+badgePosition.y+')"><rect x="'+(-txt.length*3.6-10)+'" y="-13" width="'+(txt.length*7.2+20)+'" height="21" rx="10" fill="#f9f1e5" stroke="#d4c7b4"/><text text-anchor="middle" y="1" font-size="11" font-family="Consolas,monospace" fill="#514f44">'+txt+'</text></g>';
+  el("packet").innerHTML=badge+'<g id="marker"></g><g id="stopped"></g>';
+  el("svg-desc").textContent=s.nodes.map(n=>labels[n][0]+" ("+codeFor(n,s)+")").join(", ")+". "+s.caption;
+  span=s.hops.length?Math.max(6000,s.hops.length*1250+1500):6000;
+  paint();
+}
+function paint(){
+  const s=current(), marker=el("marker"),stop=el("stopped");
+  const motionEnd=span-1500;
+  const ratio=Math.min(1,elapsed/motionEnd);
+  if(!geometry.length){
+    const p=nodePoints.phone,progress=Math.min(1,elapsed/1400);
+    marker.innerHTML='<circle cx="'+p.x+'" cy="'+(p.y-38*smallScale)+'" r="'+(18*smallScale)+'" fill="none" stroke="#b45435" stroke-width="4" pathLength="100" stroke-dasharray="'+(100*progress)+' 100"/>';
+    return;
+  }
+  const t=ratio*geometry.length, index=Math.min(geometry.length-1,Math.floor(t));
+  const unit=reduce.matches?(t-index<.5?0:1):Math.min(1,t-index);
+  geometry.forEach(({path},i)=>path.setAttribute("visibility",i===index?"visible":"hidden"));
+  const {path,len}=geometry[index],pos=path.getPointAtLength(unit*len);
+  const kind=s.hops[index][2];
+  marker.innerHTML='<g transform="translate('+pos.x+' '+pos.y+')">'+(kind==="req"?'<path d="m0-7 7 7-7 7-7-7z" fill="#bf5734" stroke="#fff5dc" stroke-width="2"/>':'<circle r="6" fill="#32765f" stroke="#fff5dc" stroke-width="2"/>')+'</g>';
+  if(s.stop&&t>=(s.stopAt??1)){
+    const p=nodePoints[s.stop],x=p.x+44*smallScale,y=p.y-72*smallScale;
+    stop.innerHTML='<g transform="translate('+x+' '+y+')"><circle r="12" fill="#a33c27" stroke="#faefd9" stroke-width="2"/><path d="m-4-4 8 8m0-8-8 8" stroke="white" stroke-width="2"/></g>';
+  }else stop.innerHTML="";
+}
+function playbackButton(){
+  el("play").innerHTML=icon(playing?"pause":"playGlyph")+(playing?"Pause":"Play");
+  el("play").setAttribute("aria-label",playing?"Pause playback":"Play animation and advance through steps");
+}
+function pause(){
+  cancelAnimationFrame(frameId);
+  playing=false;
+  lastFrame=0;
+  playbackButton();
+}
+function tick(now){
+  if(!playing)return;
+  if(lastFrame)elapsed=Math.min(span,elapsed+Math.min(100,now-lastFrame));
+  lastFrame=now;
+  paint();
+  if(elapsed>=span){
+    if(chosen!==null||step===steps().length-1){pause();return}
+    step++;elapsed=0;render();
+  }
+  frameId=requestAnimationFrame(tick);
+}
+function play(){
+  if(playing){pause();return}
+  if(elapsed>=span)elapsed=0;
+  lastFrame=0;playing=true;playbackButton();
+  frameId=requestAnimationFrame(tick);
+}
+function setChapter(i){
+  pause();chapter=i;step=0;chosen=null;elapsed=0;render();
+  document.querySelector(".rail").classList.remove("expanded");
+  document.querySelector(".mobile-toggle").setAttribute("aria-expanded","false");
+}
+function move(by){
+  pause();elapsed=0;
+  if(chosen!==null){chosen=null}
+  else if(step+by<0&&chapter===1){chapter=0;step=overview.length-1}
+  else if(step+by===steps().length&&chapter===0){chapter=1;step=0}
+  else step=Math.max(0,Math.min(steps().length-1,step+by));
+  render();
+}
+function selectCase(i){
+  pause();elapsed=0;chosen=chosen===i?null:i;render();
+  if(chosen!==null)play();
+}
+function render(){
+  const s=current();
+  const chapterName=chapters[chapter];
+  el("crumb").textContent=chapterName;
+  el("chapter-no").textContent="Chapter 0"+(chapter+1)+" / 06";
+  el("title").textContent=chapter===0?"Inside SafeRide":"The SOS flow";
+  el("subtitle").textContent=chapter===0?"Explore the components behind a commuter alert, from the first request to the guardian inbox.":"Trace one alert from a deliberate hold to a recorded outcome. Switch on a failure case to test the path.";
+  el("map-title").textContent=chapter===0?"System map":chosen===null?"SOS sequence":"Failure simulation";
+  el("counter").textContent=chosen===null?"Step "+(step+1)+" / "+steps().length:"Case "+(chosen+1)+" / 4";
+  document.querySelector(".segments").innerHTML=(chosen===null?steps():cases).map((_,i)=>'<i class="'+(i<=(chosen??step)?"done":"")+'"></i>').join("");
+  el("back").disabled=chapter===0&&step===0;
+  el("next").disabled=chosen!==null||(chapter===1&&step===sos.length-1);
+  el("back").setAttribute("aria-label",chosen===null?"Previous step":"Return to the SOS sequence");
+  el("idea").textContent=s.title;el("caption").textContent=s.caption;
+  ["input","output","why","without"].forEach(key=>{el(key).textContent=s[key]});
+  el("sources").replaceChildren(...s.sources.map(source=>{const li=document.createElement("li"),c=document.createElement("code");c.textContent=source;li.append(c);return li}));
+  [...el("chapters").children].forEach((b,i)=>b.setAttribute("aria-current",String(chapter===i)));
+  document.querySelector(".scenarios").hidden=chapter!==1;
+  [...el("choices").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(chosen===i)));
+  playbackButton();draw();
+}
+chapters.forEach((name,i)=>{
+  const b=document.createElement("button");b.className="chapter";b.disabled=i>=2;
+  b.innerHTML=icon(chapterIcons[i])+"<span>"+name+"</span>"+icon(i<2?"right":"lock","end");
+  if(i>=2)b.setAttribute("aria-label",name+" · awaiting feedback");
+  b.onclick=()=>setChapter(i);el("chapters").append(b);
+});
+cases.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.label;b.onclick=()=>selectCase(i);el("choices").append(b)});
+el("play").onclick=play;el("next").onclick=()=>move(1);el("back").onclick=()=>move(-1);
+document.querySelector(".mobile-toggle").onclick=e=>{const open=document.querySelector(".rail").classList.toggle("expanded");e.currentTarget.setAttribute("aria-expanded",String(open))};
+document.querySelector('a[href="#claims"]').onclick=()=>{el("claims").open=true;pause()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+mobile.addEventListener("change",draw);
+render();
+</script>
+</body></html>

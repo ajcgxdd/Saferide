@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+/out/
+/build/
+
+# Local environment files. Keep the shared template in version control.
+.env*
+!.env.example
+
+# Local tooling and generated files
+.vercel/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+debug.log
+SafeRide-Guide.zip
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
