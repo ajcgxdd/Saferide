@@ -31,7 +31,7 @@ main{min-width:0;padding:28px clamp(22px,4vw,74px) 55px;width:100%;max-width:159
   <div class="railfoot"><span>2 of 6 chapters available</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </aside>
 <main>
-  <div class="top"><span class="crumb"><svg class="icon"><use href="#book"/></svg>Field guide <span aria-hidden="true">/</span> <b id="crumb"></b></span><a href="#claims">Code audit ↓</a><a href="" download="saferide-guide.html">Download guide ↓</a></div>
+  <div class="top"><span class="crumb"><svg class="icon"><use href="#book"/></svg>Field guide <span aria-hidden="true">/</span> <b id="crumb"></b></span><a href="" download="saferide-guide.html">Download guide ↓</a></div>
   <header class="intro"><div class="micro" id="chapter-no"></div><h1 id="title"></h1><p id="subtitle"></p></header>
   <fieldset class="scenarios" hidden><legend class="micro">Try a failure case</legend><div class="choices" id="choices"></div></fieldset>
   <figure class="plate" aria-labelledby="map-title">
@@ -44,14 +44,7 @@ main{min-width:0;padding:28px clamp(22px,4vw,74px) 55px;width:100%;max-width:159
     <dl class="reason"><div><dt>Why this step exists</dt><dd id="why"></dd></div><div><dt>Without this step</dt><dd id="without"></dd></div></dl>
   </section>
   <details class="source"><summary>Source files &amp; symbols</summary><ul id="sources"></ul></details>
-  <details id="claims" class="audit"><summary>Code audit · Five claims checked</summary><ul>
-    <li><b>One-tap SOS.</b> HoldButton in SosControl.tsx waits for HOLD_MS (1,400 ms). An early release clears progress.</li>
-    <li><b>Ownership-scoped querysets.</b> The SOS list is shared. PATCH matches an ID and an allowed prior state. Some other operations, including contact deletion, filter by the seeded commuter. The demo password identifies a shared audience.</li>
-    <li><b>SOS rate limiting.</b> POST serializes creation per commuter and cancels older active alerts. The route defines no time window, quota or HTTP 429 response.</li>
-    <li><b>A 20-test suite.</b> tests/validation.test.mjs defines five tests. tests/workflows.test.mjs defines six subtests inside one parent. That is eleven individual cases, or twelve registrations including the parent.</li>
-    <li><b>One-hour model cache.</b> src/lib/analytics.ts sets MODEL_TTL_MS to 15 minutes and ZONE_TTL_MS to 60 seconds. invalidateAnalyticsCache can clear both earlier.</li>
-  </ul></details>
-  <noscript>This interactive guide requires JavaScript. The five code findings are available above.</noscript>
+  <noscript>This interactive guide requires JavaScript.</noscript>
 </main></div>
 <script>
 "use strict";
@@ -360,13 +353,12 @@ function render(){
 chapters.forEach((name,i)=>{
   const b=document.createElement("button");b.className="chapter";b.disabled=i>=2;
   b.innerHTML=icon(chapterIcons[i])+"<span>"+name+"</span>"+icon(i<2?"right":"lock","end");
-  if(i>=2)b.setAttribute("aria-label",name+" · awaiting feedback");
+  if(i>=2)b.setAttribute("aria-label",name+" · chapter unavailable");
   b.onclick=()=>setChapter(i);el("chapters").append(b);
 });
 cases.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.label;b.onclick=()=>selectCase(i);el("choices").append(b)});
 el("play").onclick=play;el("next").onclick=()=>move(1);el("back").onclick=()=>move(-1);
 document.querySelector(".mobile-toggle").onclick=e=>{const open=document.querySelector(".rail").classList.toggle("expanded");e.currentTarget.setAttribute("aria-expanded",String(open))};
-document.querySelector('a[href="#claims"]').onclick=()=>{el("claims").open=true;pause()};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
 mobile.addEventListener("change",draw);
 render();

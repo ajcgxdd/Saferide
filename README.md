@@ -77,8 +77,6 @@ flowchart LR
 | Tooling | [package.json](package.json), [drizzle.config.ts](drizzle.config.ts), [docker-compose.yml](docker-compose.yml), and the Next.js, TypeScript, ESLint, and PostCSS configs |
 | Tests and walkthrough | [tests](tests) and [public/saferide-guide.html](public/saferide-guide.html) |
 
-See the [project audit and roadmap](PROJECT_AUDIT_AND_IMPROVEMENT_ROADMAP.md) for the implementation history and remaining design work.
-
 ### Analytics
 
 | Output | Inputs and implementation | In-process cache |
